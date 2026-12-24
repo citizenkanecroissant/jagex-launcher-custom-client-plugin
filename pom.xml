@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>better.jagexlauncher</groupId>
+  <artifactId>jagex-launcher-custom-client-plugin</artifactId>
+  <version>0.0.1</version>
+  <packaging>jar</packaging>
+
+  <name>Jagex Launcher Custom Client Plugin</name>
+  <description>Adds a client of your choice to the Jagex Launcher.</description>
+  <url>https://github.com/citizenkanecroissant/jagex-launcher-custom-client-plugin</url>
+
+  <licenses>
+    <license>
+      <name>The Unlicense</name>
+      <url>https://unlicense.org/</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+
+  <scm>
+    <connection>scm:git:https://github.com/citizenkanecroissant/jagex-launcher-custom-client-plugin.git</connection>
+    <developerConnection>scm:git:https://github.com/citizenkanecroissant/jagex-launcher-custom-client-plugin.git</developerConnection>
+    <url>https://github.com/citizenkanecroissant/jagex-launcher-custom-client-plugin</url>
+  </scm>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Fixed timestamp: makes the jar reproducible. -->
+    <project.build.outputTimestamp>2026-01-01T00:00:00Z</project.build.outputTimestamp>
+    <maven.compiler.release>11</maven.compiler.release>
+
+    <java.executable>${java.home}/bin/java</java.executable>
+
+    <!-- The launcher for the tests: a channel of Jagex's update server (production, production-last, staging or
+         pre-release), downloaded if needed, or a path. It is only read. -->
+    <testLauncher>production</testLauncher>
+    <!-- -DskipTests skips these tests too. -->
+    <skipLauncherTests>false</skipLauncherTests>
+
+    <!-- The newest that "mvnw install" in jagex-launcher-patching-engine put into ~/.m2. GitHub gives the exact version. -->
+    <engine.version>[0,)</engine.version>
+
+    <!-- The Jagex Launcher that this was tested with, for the launcher's update screen. The release workflow fills it in. -->
+    <testedLauncher.version/>
+
+    <!-- Build plugins: the same versions in the three jagex-launcher repos. -->
+    <exec-maven-plugin.version>3.8.0</exec-maven-plugin.version>
+    <maven-clean-plugin.version>3.5.0</maven-clean-plugin.version>
+    <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+    <maven-deploy-plugin.version>3.2.0</maven-deploy-plugin.version>
+    <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
+    <maven-install-plugin.version>3.2.0</maven-install-plugin.version>
+    <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
+    <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
+    <maven-site-plugin.version>3.22.0</maven-site-plugin.version>
+    <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>better.jagexlauncher</groupId>
+      <artifactId>launcher-patcher</artifactId>
+      <version>${engine.version}</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>custom-client-plugin-${project.version}</finalName>
+
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.codehaus.mojo</groupId>
+          <artifactId>exec-maven-plugin</artifactId>
+          <version>${exec-maven-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-clean-plugin</artifactId>
+          <version>${maven-clean-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>${maven-compiler-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-deploy-plugin</artifactId>
+          <version>${maven-deploy-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-enforcer-plugin</artifactId>
+          <version>${maven-enforcer-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-install-plugin</artifactId>
+          <version>${maven-install-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-jar-plugin</artifactId>
+          <version>${maven-jar-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-resources-plugin</artifactId>
+          <version>${maven-resources-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-site-plugin</artifactId>
+          <version>${maven-site-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>${maven-surefire-plugin.version}</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>enforce-build-environment</id>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <requireMavenVersion>
+                  <version>[3.9,4)</version>
+                </requireMavenVersion>
+                <requireJavaVersion>
+                  <version>[11,)</version>
+                  <message>This build needs JDK 11 or newer. Check JAVA_HOME.</message>
+                </requireJavaVersion>
+                <banDuplicatePomDependencyVersions/>
+                <dependencyConvergence/>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <configuration>
+          <archive>
+            <manifestEntries>
+              <Implementation-Version>${project.version}</Implementation-Version>
+              <Tested-Launcher>${testedLauncher.version}</Tested-Launcher>
+              <!-- For the installer's list, which does not run the plugin. -->
+              <Plugin-Id>custom-client</Plugin-Id>
+              <Plugin-Name>Custom client</Plugin-Name>
+              <Plugin-Description>Start a client of your own from the Jagex Launcher</Plugin-Description>
+              <Plugin-Add-Again>Add another client. With the name of one that you have, it replaces that one.</Plugin-Add-Again>
+            </manifestEntries>
+          </archive>
+        </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <executions>
+          <!-- Tries the plugin on a stock launcher in memory: do all rules fit? -->
+          <execution>
+            <id>checkPlugin</id>
+            <phase>pre-integration-test</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <skip>${skipLauncherTests}</skip>
+              <executable>${java.executable}</executable>
+              <arguments>
+                <argument>-cp</argument>
+                <classpath/>
+                <argument>better.jagexlauncher.launcher.LauncherPatcher</argument>
+                <argument>checkPlugins</argument>
+                <argument>${testLauncher}</argument>
+              </arguments>
+            </configuration>
+          </execution>
+          <!-- Adds clients to a copy of the launcher, starts one as the launcher does, and removes them. -->
+          <execution>
+            <id>checkClients</id>
+            <phase>integration-test</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <skip>${skipLauncherTests}</skip>
+              <executable>${java.executable}</executable>
+              <classpathScope>test</classpathScope>
+              <arguments>
+                <argument>-classpath</argument>
+                <classpath/>
+                <argument>better.jagexlauncher.client.ClientCheck</argument>
+                <argument>${testLauncher}</argument>
+                <argument>${project.build.directory}/${project.build.finalName}.jar</argument>
+                <argument>${project.build.directory}/client-check</argument>
+              </arguments>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <profile>
+      <id>skip-launcher-tests</id>
+      <activation>
+        <property>
+          <name>skipTests</name>
+        </property>
+      </activation>
+      <properties>
+        <skipLauncherTests>true</skipLauncherTests>
+      </properties>
+    </profile>
+    <!-- Builds a test client: target/custom-client-plugin-(version)-placeholder.jar -->
+    <profile>
+      <id>placeholderClient</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-jar-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>placeholderClient</id>
+                <goals>
+                  <goal>test-jar</goal>
+                </goals>
+                <configuration>
+                  <classifier>placeholder</classifier>
+                  <includes>
+                    <include>better/jagexlauncher/placeholder/**</include>
+                  </includes>
+                  <archive>
+                    <addMavenDescriptor>false</addMavenDescriptor>
+                    <manifest>
+                      <mainClass>better.jagexlauncher.placeholder.PlaceholderClient</mainClass>
+                    </manifest>
+                  </archive>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

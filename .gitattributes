@@ -1,0 +1,2 @@
+# The wrapper script must keep LF endings to run in a POSIX shell.
+mvnw text eol=lf
