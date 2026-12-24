@@ -13,9 +13,16 @@ import java.util.List;
 public final class ClientComponentProvider implements ComponentProvider {
 
     static final String ID = "custom-client";
-    /** The address of a manifest with new versions, and its public key. Empty on purpose: this plugin has no updates. */
-    static final String UPDATE_URL = "";
-    static final String UPDATE_KEY = "";
+    /** Where players get new versions of this plugin, and the public key those are signed with. */
+    static final String UPDATE_URL =
+        "https://github.com/citizenkanecroissant/jagex-launcher-custom-client-plugin/releases/latest/download/manifest.json";
+    static final String UPDATE_KEY =
+        "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAp83qSf28dexRUIgiayOGngpGyEqwZH4YUj2Rzgxy5JSPlcEr3oobwZR+"
+        + "T9DGQWu73ju5Dg4t6A2BtkixQCDUBWE55NhioG1tlzZ0piXX022X/81J10ugFl5X6IT8ucuSrc3jwH1Ovv3NQGhRiTDFp3m6hU/K"
+        + "AVZqWUAtGzLt1WtScExmA6RG0vxlyFUHryXsyFCDHzHWyV/8EPYE4s/Y9kp2LMUSSFbxrxnjzkblTyYT9GC4CUeeU3pv1xDax7Gk"
+        + "1+HYC8F/1I0Zru422E0erQmfZKx/IOujFRCmwaqLnL6hxJgXHwLHV6VKvQNSRIEYendgwvLJci0DKj5qo0vC1TsLgQQIFLm0n8OF"
+        + "3j2sG1JWZq+9zGl96utGrjVNYdgcuXKxmF0+PRqV/piKvUAFlMqRgj/yEmZFXT6u/qTT3FGtgTM4suKSSy5jAzSCa//kaWUmtIw2"
+        + "hjeImRnrQP1oe3w0aIs2hc6MKmzf3JbBqclDAVlErz4p5CyTFr5YI+G/AgMBAAE=";
 
     private static final String JAR = "client";
     private static final String NAME = "name";
