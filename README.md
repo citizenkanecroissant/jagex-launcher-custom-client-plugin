@@ -23,10 +23,7 @@ the launcher's **Game client** list and starts with your login.
 
 ## Use it
 
-The installer does not offer this plugin by itself. It finds the plugin's jar in a folder `plugins` next to it.
-
-1. [Build the plugin](#build-it), and put its jar in a folder `plugins` next to the engine's `BetterJagexLauncherSetup.exe`. The
-   engine's README has [all steps](https://github.com/citizenkanecroissant/jagex-launcher-patching-engine#try-plugins-on-your-own-pc).
+1. Download [the installer](https://github.com/citizenkanecroissant/jagex-launcher-patching-engine/releases/latest/download/BetterJagexLauncherSetup.exe).
 2. Close the launcher, run the installer and tick **Custom client**. It asks for the client's jar and a name.
 3. Open the Jagex Launcher, pick that name and press **Play**.
 
@@ -37,9 +34,9 @@ The installer then lists your client by its name, here "Test":
 | | |
 |---|---|
 | The jar | It must have everything in it, name its main class (`Main-Class`) and run on Java 11, which the installer brings |
-| Another client | Run the installer again, with the folder `plugins`. Tick **Custom client** again and give another name |
+| Another client | Run the installer again. Tick **Custom client** again and give another name |
 | A new version of your client | The same, with the same name: it replaces the jar. Nothing else updates the jar |
-| Remove a client | Run the installer again and untick it. This does not need the folder `plugins`. It also deletes what the client saved in its own folder |
+| Remove a client | Run the installer again and untick it. It also deletes what the client saved in its own folder |
 
 **The client gets your login.** Only choose a jar that you trust.
 
@@ -112,8 +109,9 @@ An update replaces `JagexLauncher.exe`. The engine adds the clients to the new l
 If the rules do not fit the new launcher, it starts without the clients, and a notification says so. They come back when the engine
 has rules that fit, from its own updates or from a newer installer.
 
-This plugin itself has no updates: `UPDATE_URL` and `UPDATE_KEY` in `ClientComponentProvider` are empty on purpose: it has no
-releases. For a new version, put its jar in the folder `plugins` and add each client again with the same name.
+The engine also downloads newer versions of this plugin, from `UPDATE_URL` in `ClientComponentProvider`. It only accepts them with a
+signature that fits `UPDATE_KEY`. Your clients keep their jar and name. A client that was added with version 0.0.1 gets no updates
+until you run the installer again.
 
 ## Git, builds and releases
 
@@ -124,10 +122,15 @@ it is the same here.
 | Workflow | When | What it does |
 |---|---|---|
 | `build.yml` | Pull requests and `main`, unless only texts (`.md`) changed; any branch by hand | Builds the plugin and runs all tests, with the engine branch of the same name if there is one, else its `main` |
+| `release.yml` | By hand | Makes a signed draft release of the plugin, tested on the current and the previous launcher |
 
-Raise `version` in `pom.xml` when the plugin changes: an older version never replaces a newer one.
+Raise `version` in `pom.xml` before a release; see
+[Make a release](https://github.com/citizenkanecroissant/jagex-launcher-patching-engine/blob/main/docs/RULESET_RELEASE.md#4-make-a-release).
 
-The workflow uses the engine's repository of the same owner, or the one in the Actions variable `ENGINE_REPOSITORY`. If that one is
+To try a version without a release, put its jar in a folder `plugins` next to the installer; see
+[Try plugins on your own PC](https://github.com/citizenkanecroissant/jagex-launcher-patching-engine#try-plugins-on-your-own-pc).
+
+The workflows use the engine's repository of the same owner, or the one in the Actions variable `ENGINE_REPOSITORY`. If that one is
 private, it needs the Actions secret `ENGINE_READ_TOKEN`; see the start of `build.yml`.
 
 ## Report a problem
